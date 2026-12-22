@@ -210,16 +210,16 @@
   </div>
 </section>
 
-<!-- 6 · control: elegís modelo y medida, y la medida llena la pantalla -->
+<!-- 6 · control: a la izquierda se decide (modelo, medida, consulta); a la derecha el neumático; abajo la medida llena el ancho -->
 <section class="gama" id="gama" data-sc-act="flow" data-suelo="amarillo" data-gama>
   <div class="gama__elegir" data-sc-in data-sc-stagger="70">
     <h2 class="head">Choose your tire</h2>
-    <div class="gama__nombres" role="group" aria-label="Model">
-      <button type="button" data-modelo="city" aria-pressed="false">City</button>
-      <button type="button" data-modelo="sport" aria-pressed="true">Sport</button>
-      <button type="button" data-modelo="suv" aria-pressed="false">SUV</button>
+    <div class="gama__modelos" role="group" aria-label="Model">
+      <button type="button" class="gama__modelo" data-modelo="city" aria-pressed="false"><span class="gama__modelo-nombre">City</span><span class="gama__modelo-para" data-para>Small cars and EVs, lots of city stops</span><span class="gama__modelo-llanta" data-llanta>R14–R17</span></button>
+      <button type="button" class="gama__modelo" data-modelo="sport" aria-pressed="true"><span class="gama__modelo-nombre">Sport</span><span class="gama__modelo-para" data-para>Cars driven hard in corners</span><span class="gama__modelo-llanta" data-llanta>R17–R19</span></button>
+      <button type="button" class="gama__modelo" data-modelo="suv" aria-pressed="false"><span class="gama__modelo-nombre">SUV</span><span class="gama__modelo-para" data-para>Tall vehicles carrying family and luggage</span><span class="gama__modelo-llanta" data-llanta>R16–R20</span></button>
     </div>
-    <p data-uso>Wide section, low sidewall and solid shoulders. For cars that take corners seriously.</p>
+    <p class="gama__nose">Not sure? <a class="enlace" href="#medida-leer">Your size is printed on the sidewall</a></p>
   </div>
   <div class="gama__foto" data-sc-in>
     <img data-foto="city" src="assets/img/gama-city.webp" width="895" height="1120" alt="City tire, narrow with a tall sidewall" loading="lazy">
@@ -227,14 +227,20 @@
     <img data-foto="suv" src="assets/img/gama-suv.webp" width="895" height="1120" alt="SUV tire, tall sidewall and a closed tread pattern" loading="lazy">
   </div>
   <div class="gama__ficha" data-sc-in data-sc-stagger="70">
-    <dl>
-      <div><dt>Season</dt><dd data-temporada>Summer</dd></div>
-      <div><dt>Load per tire</dt><dd data-carga>Depends on size</dd></div>
-      <div><dt>Top speed</dt><dd data-velocidad>Depends on size</dd></div>
+    <p class="gama__paso" id="gama-medidas-titulo">Sizes for <span data-gama-nombre>Sport</span></p>
+    <div class="gama__medidas" role="group" aria-labelledby="gama-medidas-titulo" data-medidas></div>
+    <dl class="gama__datos">
+      <div class="gama__dato" data-icono="verano"><dt>Season</dt><dd data-temporada>Summer</dd></div>
+      <div class="gama__dato" data-icono="carga"><dt>Load per tire</dt><dd data-carga>Depends on size</dd></div>
+      <div class="gama__dato" data-icono="velocidad"><dt>Top speed</dt><dd data-velocidad>Depends on size</dd></div>
     </dl>
-    <div class="gama__medidas" role="group" aria-label="Available sizes" data-medidas></div>
-    <p class="gama__ayuda"><span class="gama__falta" data-falta aria-live="polite"></span><a class="enlace" data-otra href="mailto:?subject=Looking%20for%20another%20size">Don’t see your size? Ask us</a> · <a class="enlace" href="#medida-leer">How to read it</a></p>
-    <a class="boton boton--negro" data-consulta="gama" role="link" aria-disabled="true">Ask about this size</a>
+    <div class="gama__accion">
+      <p class="gama__falta" data-falta aria-live="polite"></p>
+      <div class="gama__accion-fila">
+        <a class="boton boton--negro" data-consulta="gama" role="link" aria-disabled="true">Ask about this size</a>
+        <a class="enlace" data-otra href="mailto:?subject=Looking%20for%20another%20size">Don’t see your size? Ask us</a>
+      </div>
+    </div>
   </div>
   <p class="gama__medida" data-medida-grande aria-live="polite"><span>—/—</span> <span>R—</span></p>
 </section>

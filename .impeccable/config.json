@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-22T18:02:53.758Z",
+        "reason": "Claude triage: every hit is an <img> at opacity 0 on purpose, the hidden state of a swap (gama model photos via .es-actual, capas -activa layers); they become visible on interaction/scroll"
+      }
+    ]
+  }
+}

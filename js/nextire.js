@@ -5,11 +5,11 @@
   // Medidas de ejemplo: existen en el mercado, pero falta confirmar cuáles fabrica NEXTire.
   const CONTACTO = ''; // el mail que recibe las consultas. Vacío, el correo se abre sin destinatario.
   const MODELOS = {
-    city: { nombre: 'City', temporada: 'All-season', uso: 'Narrow section, tall sidewall and fine grooves. For small cars and EVs that brake a lot and stop often.',
+    city: { nombre: 'City', temporada: 'All-season', para: 'Small cars and EVs, lots of city stops',
       medidas: ['175/65 R14 82T', '185/60 R15 84H', '195/55 R16 87H', '205/55 R16 91V', '215/55 R17 94V'] },
-    sport: { nombre: 'Sport', temporada: 'Summer', uso: 'Wide section, low sidewall and solid shoulders. For cars that take corners seriously.',
+    sport: { nombre: 'Sport', temporada: 'Summer', para: 'Cars driven hard in corners',
       medidas: ['225/45 R17 91W', '225/40 R18 92Y', '235/40 R18 95Y', '245/40 R18 97Y', '245/40 R19 98Y', '255/35 R19 96Y'] },
-    suv: { nombre: 'SUV', temporada: 'All-season', uso: 'More diameter, a firm sidewall and more sipes in the tread. For tall vehicles that carry family and luggage.',
+    suv: { nombre: 'SUV', temporada: 'All-season', para: 'Tall vehicles carrying family and luggage',
       medidas: ['215/65 R16 98H', '225/65 R17 102H', '225/60 R17 99H', '235/60 R18 103V', '235/55 R19 101V', '255/50 R20 109V'] },
   };
   const KILOS = { 82: 475, 84: 500, 87: 545, 91: 615, 92: 630, 94: 670, 95: 690, 96: 710, 97: 730, 98: 750, 99: 775, 101: 825, 102: 850, 103: 875, 109: 1030 };
@@ -69,8 +69,9 @@
     const enGama = medida && medida.modelo === modelo ? medida : null;
     $$('[data-modelo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modelo === modelo)));
     $$('[data-foto]').forEach((i) => i.classList.toggle('es-actual', i.dataset.foto === modelo));
-    poner('[data-uso]', mod.uso);
+    poner('[data-gama-nombre]', mod.nombre);
     poner('[data-temporada]', mod.temporada);
+    $('[data-temporada]').parentElement.dataset.icono = mod.temporada === 'Summer' ? 'verano' : 'estaciones';
     poner('[data-carga]', enGama ? `Up to ${num(KILOS[enGama.indice])} kg` : 'Depends on size');
     poner('[data-velocidad]', enGama ? `${KMH[enGama.vel]} km/h` : 'Depends on size');
     $('[data-medida-grande]').replaceChildren(...corta.split(' ').flatMap((t, i) => {
@@ -131,6 +132,12 @@
     pintarSeleccion();
     entradas.ancho.value = m.ancho; calcular();
   }
+  // las cards de modelo: para quién es y el rango de llanta, de los mismos datos que las medidas
+  $$('[data-modelo]').forEach((b) => {
+    const rodados = MEDIDAS.filter((x) => x.modelo === b.dataset.modelo).map((x) => x.rodado);
+    $('[data-para]', b).textContent = MODELOS[b.dataset.modelo].para;
+    $('[data-llanta]', b).textContent = `R${Math.min(...rodados)}–R${Math.max(...rodados)}`;
+  });
   // cambiar de modelo no elige medida: la tuya queda, y si ese modelo no la tiene, se dice
   $$('[data-modelo]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.modelo === modelo) return;
