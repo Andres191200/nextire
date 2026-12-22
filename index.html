@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEXTire | It all happens on contact</title>
+<meta name="description" content="Tires for city cars, sports cars and SUVs. Find your size, see how much of your car touches the road, and take the tire apart layer by layer.">
+<meta name="theme-color" content="#0B0B0A">
+<link rel="icon" href="brand/logo/nextire-favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero-rueda.webp" as="image" fetchpriority="high">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/scrollcraft.css">
+<link rel="stylesheet" href="css/nextire.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Skip to content</a>
+
+<header class="barra" data-barra data-suelo="negro">
+  <a class="barra__marca" href="#inicio" aria-label="NEXTire, home">
+    <svg viewBox="0 0 630 100" aria-hidden="true"><use href="#wordmark"/></svg>
+  </a>
+  <a class="barra__accion" href="#gama">Find my size</a>
+</header>
+
+
+<main id="contenido">
+
+<!-- 1 · peso, curiosidad: el neumático parado sobre su huella, en planos -->
+<section class="hero" id="inicio" data-sc-act="pin" data-sc-span="2.0" data-suelo="negro">
+  <div class="hero__escena" data-sc-stage data-sc-verify-state="0">
+    <div class="hero__lejos" aria-hidden="true">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="assets/img/hero-fondo-movil.webp">
+        <img src="assets/img/hero-fondo.webp" width="1920" height="1080" alt="">
+      </picture>
+    </div>
+    <div class="hero__titulo">
+      <h1 class="display">It all happens<br> on contact</h1>
+    </div>
+    <div class="hero__sujeto">
+      <svg class="hero__parche" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M14 2 H86 L98 18 H2 Z"/></svg>
+      <img class="hero__rueda" src="assets/img/hero-rueda.webp" width="815" height="1030" alt="NEXTire sport tire standing on the floor; underneath, in yellow, the area that touches the ground">
+    </div>
+    <div class="hero__copia">
+      <p class="lead">NEXTire makes next-generation tires for city cars, sports cars and SUVs. Start with your size.</p>
+      <div class="hero__acciones">
+        <a class="boton boton--claro" href="#gama">Find my size</a>
+        <a class="enlace" href="#medida">Don’t know your size? It’s on the sidewall</a>
+      </div>
+    </div>
+    <div class="hero__inunda" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 2 · sorpresa: la huella llena la pantalla y tu auto entra en una hoja A4 -->
+<section class="calculo" id="calculo" data-sc-act="flow" data-suelo="amarillo">
+  <div class="calculo__texto">
+    <h2 class="head">Your car, on<br> a sheet of A4</h2>
+    <p>Air carries the weight. If you know what your car weighs and the pressure you run, you know how much of it touches the road.</p>
+    <form class="calculo__campos" data-calculo>
+      <div class="rango"><label for="peso">Car weight</label><output data-peso-valor for="peso" aria-hidden="true">1,500 kg</output></div>
+      <input id="peso" type="range" min="900" max="2400" step="50" value="1500" aria-describedby="peso-nota">
+      <div class="rango__autos" role="group" aria-label="Reference weights">
+        <button type="button" data-peso="1100" aria-pressed="false">Small car <span>1,100 kg</span></button>
+        <button type="button" data-peso="1400" aria-pressed="false">Midsize sedan <span>1,400 kg</span></button>
+        <button type="button" data-peso="1700" aria-pressed="false">SUV <span>1,700 kg</span></button>
+        <button type="button" data-peso="2100" aria-pressed="false">Pickup <span>2,100 kg</span></button>
+      </div>
+      <p class="rango__nota" id="peso-nota">Approximate weights, driver on board. Your car’s is in the owner’s manual.</p>
+      <div class="rango"><label for="presion">Tire pressure</label><output data-presion-valor for="presion" aria-hidden="true">33 psi</output></div>
+      <input id="presion" type="range" min="26" max="42" step="1" value="33">
+      <div class="rango"><label for="ancho">Tire width</label><output data-ancho-valor for="ancho" aria-hidden="true">245 mm</output></div>
+      <input id="ancho" type="range" min="175" max="255" step="10" value="245" aria-describedby="ancho-nota">
+      <p class="rango__nota" id="ancho-nota">A wider tire doesn’t touch more road: its patch just gets shorter.</p>
+    </form>
+    <div class="calculo__resultado">
+      <p class="cifra"><span data-area>647</span> cm²</p>
+      <p data-frase>All four tires together cover 1.04 sheets of A4.</p>
+    </div>
+    <p class="solo-lector" aria-live="polite" data-anuncio></p>
+    <p class="nota">Calculation: weight divided by inflation pressure. It’s an approximation: it ignores tire stiffness and how the weight splits between axles.</p>
+  </div>
+  <figure class="calculo__hoja">
+    <svg data-hoja viewBox="0 0 440 520" role="img" aria-label="The car’s four contact patches, to scale, laid on a sheet of A4">
+      <defs>
+        <clipPath id="dentro-hoja"><rect x="115" y="40" width="210" height="297"/></clipPath>
+        <mask id="fuera-hoja" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="3000" height="3000">
+          <rect x="-1000" y="-1000" width="3000" height="3000" fill="#fff"/>
+          <rect x="114" y="-1000" width="212" height="1337" fill="#000"/>
+        </mask>
+      </defs>
+      <g data-escala>
+        <rect class="hoja" x="115" y="40" width="210" height="297"/>
+        <text class="hoja__rotulo" x="333" y="52">A4</text>
+        <g data-huellas clip-path="url(#dentro-hoja)"></g>
+        <g data-sobra mask="url(#fuera-hoja)"></g>
+      </g>
+    </svg>
+    <figcaption data-hoja-nota>The four contact patches to scale, laid on a sheet of A4. The dotted part doesn’t fit.</figcaption>
+  </figure>
+</section>
+
+<!-- 3 · foco: de frente, los canales se llenan de amarillo -->
+<section class="huella" id="huella" data-sc-act="pin" data-sc-span="2.2" data-suelo="negro">
+  <div class="huella__escena" data-sc-stage>
+    <figure class="huella__foto">
+      <img src="assets/img/huella-base.webp" width="1024" height="1024" alt="The tread seen from below, through glass. A short band running from shoulder to shoulder is yellow: it’s the only part touching the road. The car moves upward." loading="lazy">
+      <img class="huella__luz" src="assets/img/huella-toda.webp" width="1024" height="1024" alt="" loading="lazy" data-sc-reveal="down" data-sc-reveal-at="0.03 0.24">
+      <img class="huella__zona" data-zona="0" src="assets/img/huella-toda.webp" width="1024" height="1024" alt="" loading="lazy">
+      <img class="huella__zona" data-zona="1" src="assets/img/huella-toda.webp" width="1024" height="1024" alt="" loading="lazy">
+      <img class="huella__zona" data-zona="2" src="assets/img/huella-toda.webp" width="1024" height="1024" alt="" loading="lazy">
+      <figcaption class="huella__marcha"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M6 15V2M1 7l5-5 5 5"/></svg>Direction of travel</figcaption>
+    </figure>
+    <div class="huella__texto">
+      <h2 class="head">Only this<br> touches<br class="solo-escritorio"> the road</h2>
+      <p>The contact patch is the part of the tire that flattens against the asphalt: a short band, shoulder to shoulder, that changes with every meter.</p>
+      <ul class="huella__lista">
+        <li data-sc-cue="0.30 1 0.1 0">Where you brake.</li>
+        <li data-sc-cue="0.56 1 0.1 0">Where you turn.</li>
+        <li data-sc-cue="0.84 1 0.1 0">Where you accelerate.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · silencio y asombro: el pico. Un neumático solo, después seis anillos -->
+<section class="capas" id="capas" data-sc-act="pin" data-sc-span="4.6" data-suelo="negro">
+  <div class="capas__escena" data-sc-stage data-sc-verify-state="0">
+    <div class="capas__cabeza">
+      <h2 class="head">Six layers,<br> one contact</h2>
+      <p class="capas__antes">On the outside you see rubber. Inside, six layers are at work, and they all end at the contact patch.</p>
+    </div>
+    <div class="capas__pista" aria-hidden="true">
+      <div class="capa" style="--n:0;--a:.8593;--k:1"><img class="capa__entera" src="assets/img/capa-1.webp" width="672" height="782" alt=""><img class="capa__banda" src="assets/img/capa-band.webp" width="590" height="809" alt=""><img class="capa__on capa__banda" src="assets/img/capa-band-activa.webp" width="590" height="809" alt=""></div>
+      <div class="capa" style="--n:1;--a:.705;--k:.88"><img src="assets/img/capa-2.webp" width="545" height="773" alt=""><img class="capa__on" src="assets/img/capa-2-activa.webp" width="545" height="773" alt=""></div>
+      <div class="capa" style="--n:2;--a:.7192;--k:.87"><img src="assets/img/capa-3.webp" width="548" height="762" alt=""><img class="capa__on" src="assets/img/capa-3-activa.webp" width="548" height="762" alt=""></div>
+      <div class="capa" style="--n:3;--a:.7979;--k:.86"><img src="assets/img/capa-4.webp" width="616" height="772" alt=""><img class="capa__on" src="assets/img/capa-4-activa.webp" width="616" height="772" alt=""></div>
+      <div class="capa" style="--n:4;--a:.776;--k:.82"><img src="assets/img/capa-5.webp" width="530" height="683" alt=""><img class="capa__on" src="assets/img/capa-5-activa.webp" width="530" height="683" alt=""></div>
+      <div class="capa" style="--n:5;--a:.7437;--k:.8"><img src="assets/img/capa-6.webp" width="615" height="827" alt=""><img class="capa__on" src="assets/img/capa-6-activa.webp" width="615" height="827" alt=""></div>
+    </div>
+    <ol class="capas__lista">
+      <li><h3>Tread</h3><p>The only rubber that touches the road. The blocks grip and the grooves clear the water.</p></li>
+      <li><h3>Cap ply</h3><p>Nylon wound around the tire. It keeps the tire from growing at speed.</p></li>
+      <li><h3>Steel belts</h3><p>Steel cords crossed on the diagonal. They keep the patch flat when you turn.</p></li>
+      <li><h3>Body ply</h3><p>Textile cords running from one bead to the other. They hold the pressure and the weight.</p></li>
+      <li><h3>Inner liner</h3><p>A rubber that barely lets air through. It does the job of the old inner tube.</p></li>
+      <li><h3>Acoustic foam</h3><p>Bonded to the inside. It absorbs the noise that resonates in the air inside the tire.</p></li>
+      <li class="capas__final"><h3>All six, at the patch</h3><p>They work together, and everything they do ends up in the piece of rubber that touches the road.</p></li>
+    </ol>
+    <div class="capas__huella" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 5 · confianza: seco, mojado y silencio, qué parte trabaja en cada uno, y el compromiso de medirlo -->
+<section class="pruebas" id="pruebas" data-sc-act="pan" data-sc-span="3.6" data-suelo="negro">
+  <div class="pruebas__escena" data-sc-stage>
+    <div class="pruebas__riel" data-riel>
+      <div class="pruebas__intro">
+        <h2 class="head">Dry, wet<br> and quiet</h2>
+        <p>Each situation puts a different part of the tire to work. Here’s which one, and how.</p>
+      </div>
+      <article class="prueba">
+        <figure><img src="assets/img/prueba-seco.webp" width="1344" height="756" alt="Front wheel of a black car cornering on dry asphalt; the outer shoulder of the tread in yellow" loading="lazy"></figure>
+        <h3>Dry</h3>
+        <dl>
+          <div><dt>What happens</dt><dd>In a corner, the weight shifts to the outer edge of the patch.</dd></div>
+          <div><dt>What does the work</dt><dd>The shoulder blocks, large and firm, and the steel belts. The patch stays flat on the road.</dd></div>
+        </dl>
+      </article>
+      <article class="prueba">
+        <figure><img src="assets/img/prueba-mojado.webp" width="1344" height="756" alt="The same wheel on wet asphalt, pushing water out to the sides; the part of the tread touching the road in yellow" loading="lazy"></figure>
+        <h3>Wet</h3>
+        <dl>
+          <div><dt>What happens</dt><dd>A film of water sits between the rubber and the asphalt, and it has to go.</dd></div>
+          <div><dt>What does the work</dt><dd>The tread grooves. They channel the water back and out to the sides so the rubber reaches the road.</dd></div>
+        </dl>
+      </article>
+      <article class="prueba">
+        <figure><img src="assets/img/prueba-silencio.webp" width="1024" height="1024" alt="A tire cut in half in an anechoic chamber; the acoustic foam inside in yellow" loading="lazy"></figure>
+        <h3>Quiet</h3>
+        <dl>
+          <div><dt>What happens</dt><dd>The trapped air vibrates with every bump and booms like a drum.</dd></div>
+          <div><dt>What does the work</dt><dd>The acoustic foam. It cuts that resonance before it reaches the cabin.</dd></div>
+        </dl>
+      </article>
+      <div class="pruebas__metodo">
+        <h3>No figure without its test</h3>
+        <p>We commit to measuring this and publishing it here, with the method and conditions of each test:</p>
+        <dl>
+          <div><dt>Dry</dt><dd>Braking from 100 to 0 km/h, and lateral grip in corners.</dd></div>
+          <div><dt>Wet</dt><dd>Braking on water, and the speed at which the rubber loses the road.</dd></div>
+          <div><dt>Quiet</dt><dd>Rolling noise in decibels, as on the EU tire label.</dd></div>
+        </dl>
+        <p>Until we have the results, we show no numbers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · control: elegís modelo y medida, y la medida llena la pantalla -->
+<section class="gama" id="gama" data-sc-act="flow" data-suelo="amarillo" data-gama>
+  <div class="gama__elegir" data-sc-in data-sc-stagger="70">
+    <h2 class="head">Choose your tire</h2>
+    <div class="gama__nombres" role="group" aria-label="Model">
+      <button type="button" data-modelo="city" aria-pressed="false">City</button>
+      <button type="button" data-modelo="sport" aria-pressed="true">Sport</button>
+      <button type="button" data-modelo="suv" aria-pressed="false">SUV</button>
+    </div>
+    <p data-uso>Wide section, low sidewall and solid shoulders. For cars that take corners seriously.</p>
+  </div>
+  <div class="gama__foto" data-sc-in>
+    <img data-foto="city" src="assets/img/gama-city.webp" width="895" height="1120" alt="City tire, narrow with a tall sidewall" loading="lazy">
+    <img data-foto="sport" class="es-actual" src="assets/img/gama-sport.webp" width="895" height="1120" alt="Sport tire, wide with a low sidewall" loading="lazy">
+    <img data-foto="suv" src="assets/img/gama-suv.webp" width="895" height="1120" alt="SUV tire, tall sidewall and a closed tread pattern" loading="lazy">
+  </div>
+  <div class="gama__ficha" data-sc-in data-sc-stagger="70">
+    <dl>
+      <div><dt>Season</dt><dd data-temporada>Summer</dd></div>
+      <div><dt>Load per tire</dt><dd data-carga>Depends on size</dd></div>
+      <div><dt>Top speed</dt><dd data-velocidad>Depends on size</dd></div>
+    </dl>
+    <div class="gama__medidas" role="group" aria-label="Available sizes" data-medidas></div>
+    <p class="gama__ayuda"><span class="gama__falta" data-falta aria-live="polite"></span><a class="enlace" data-otra href="mailto:?subject=Looking%20for%20another%20size">Don’t see your size? Ask us</a> · <a class="enlace" href="#medida-leer">How to read it</a></p>
+    <a class="boton boton--negro" data-consulta="gama" role="link" aria-disabled="true">Ask about this size</a>
+  </div>
+  <p class="gama__medida" data-medida-grande aria-live="polite"><span>—/—</span> <span>R—</span></p>
+</section>
+
+<!-- 7 · claridad: la medida del flanco, leída de a una parte -->
+<section class="medida" id="medida" data-sc-act="pin" data-sc-span="2.4" data-suelo="negro">
+  <div class="medida__escena" data-sc-stage data-sc-verify-state="0">
+    <div class="medida__fondo" aria-hidden="true"><img src="assets/img/flanco.webp" width="1344" height="756" alt="" loading="lazy"></div>
+    <div class="medida__cabeza">
+      <h2 class="head">Your size is<br> on the sidewall</h2>
+      <div class="medida__donde">
+        <p>It’s molded into the side of the tire you already have. It’s also in the owner’s manual and, on many cars, on the driver’s door jamb.</p>
+        <figure class="medida__recorte">
+          <svg viewBox="330 196 720 176" aria-hidden="true">
+            <defs>
+              <path id="arco-flanco" d="M330 375 A860 860 0 0 1 1050 375"/>
+              <filter id="relieve" x="-5%" y="-20%" width="110%" height="140%">
+                <feDropShadow dx="0" dy="-2" stdDeviation=".7" flood-color="#B4B4AC" flood-opacity=".5"/>
+                <feDropShadow dx="0" dy="2.5" stdDeviation="1" flood-color="#000" flood-opacity=".95"/>
+              </filter>
+            </defs>
+            <image href="assets/img/flanco.webp" width="1344" height="756"/>
+            <text class="medida__moldeado" filter="url(#relieve)"><textPath href="#arco-flanco" startOffset="50%" text-anchor="middle"><tspan data-p="ancho">245</tspan><tspan data-p="perfil">/40</tspan> <tspan data-p="rodado">R19</tspan> <tspan data-p="indice">98</tspan><tspan data-p="vel">Y</tspan></textPath></text>
+          </svg>
+          <figcaption>This is how it looks on the tire: raised, black on black, following the curve.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="medida__flanco" aria-hidden="true"><span data-parte="0" data-p="ancho">245</span><span data-parte="1" data-p="perfil">/40</span><br class="solo-celu"> <span data-parte="2" data-p="rodado">R19</span> <span data-parte="3" data-p="indice">98</span><span data-parte="4" data-p="vel">Y</span></p>
+    <dl class="medida__partes">
+      <div data-sc-cue="0 0.12 0 0.1"><dt>Width <span data-p="ancho">245</span></dt><dd>From one sidewall to the other, in millimeters.</dd></div>
+      <div data-sc-cue="0.1 0.3 0.1 0.1"><dt>Aspect ratio <span data-p="perfil">/40</span></dt><dd>Sidewall height, as a percentage of the width.</dd></div>
+      <div data-sc-cue="0.29 0.5 0.1 0.1"><dt>Rim <span data-p="rodado">R19</span></dt><dd>Wheel diameter, in inches. The R stands for radial.</dd></div>
+      <div data-sc-cue="0.49 0.7 0.1 0.1"><dt>Load <span data-p="indice">98</span></dt><dd data-p="cargatxt">Each tire carries up to 750 kg.</dd></div>
+      <div data-sc-cue="0.69 0.88 0.1 0.1"><dt>Speed <span data-p="vel">Y</span></dt><dd data-p="veltxt">Rated up to 300 km/h.</dd></div>
+      <div class="medida__resumen" data-sc-cue="0.86 1 0.1 0"><dt>The whole size</dt><dd><span data-p="resumen">245 mm wide, a 40% sidewall, a 19-inch wheel, up to 750 kg and up to 300 km/h.</span><a class="boton medida__ir" href="#cierre">Now find yours<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M0 6h14M9 1l5 5-5 5"/></svg></a></dd></div>
+    </dl>
+  </div>
+  <!-- anclas dentro del pin: cada una cae en el tramo que explica esa parte -->
+  <span class="ancla" id="medida-leer" style="--p:.05"></span>
+  <span class="ancla" id="medida-carga" style="--p:.6"></span>
+</section>
+
+<!-- 8 · calma: respuestas cortas -->
+<section class="preguntas" id="preguntas" data-sc-act="flow" data-suelo="negro">
+  <div class="preguntas__texto" data-sc-in data-sc-stagger="60">
+    <h2 class="head">Before you replace them</h2>
+    <details open><summary>When do I need to replace them?</summary><p>When the tread is down to <strong class="dato">1.6 mm</strong>. At the bottom of the grooves there are small rubber bars: once the tread is level with them, it’s done.</p></details>
+    <figure class="preguntas__foto"><img src="assets/img/testigo.webp" width="864" height="1152" alt="The wear indicator at the bottom of a tread groove, marked in yellow" loading="lazy"><figcaption>The wear indicator, in yellow: a bar at the bottom of the groove. When the tread reaches its height, 1.6 mm are left.</figcaption></figure>
+    <details><summary>How much do they cost? Can I pay in installments?</summary><p>It depends on the size and the model. <a class="enlace" href="#cierre">Ask about your size</a> and we’ll send you the price with the payment options available.</p></details>
+    <details><summary>Where do I get them fitted?</summary><p>We arrange it when you ask about your size, based on where you are. When they’re fitted, ask for balancing and an alignment check.</p></details>
+    <details><summary>What warranty do they have?</summary><p>We send you the terms in writing along with the price for your size, before you buy.</p></details>
+    <details><summary>Can I replace just two?</summary><p>Yes, in pairs and on the same axle. Put the new ones at the rear, even if the car is front-wheel drive: they help keep the back end from sliding out in the wet.</p></details>
+    <details><summary>How often should I check the pressure?</summary><p><strong class="dato">Once a month</strong> and before every trip, with the tires cold. The right pressure is the one the car manufacturer specifies.</p></details>
+    <details><summary>Do they work on an electric car?</summary><p>Yes, as long as they meet the load rating. An EV weighs more than a similar gas car, so first check the <a class="enlace" href="#medida-carga">load index</a> your manual calls for.</p></details>
+    <details><summary>Can I fit a different size?</summary><p>Only among the sizes the car manufacturer approves. If the overall diameter changes, the speedometer reads wrong and the tire may rub. <a class="enlace" href="#gama">See the sizes for each model</a>.</p></details>
+  </div>
+</section>
+
+<!-- 9 · resolución: el neumático llega y se estaciona sobre amarillo -->
+<section class="cierre" id="cierre" data-sc-act="pin" data-sc-span="1.7" data-suelo="amarillo" data-cierre>
+  <div class="cierre__escena" data-sc-stage>
+    <div class="cierre__texto">
+      <h2 class="head" data-sc-cue="0 1 0 0">Start with<br> your size</h2>
+      <div class="cierre__accion" data-sc-cue="0 1 0 0" data-sc-rise="0">
+        <p class="cierre__resultado" aria-live="polite" data-cierre-resultado>You haven’t chosen your size yet.</p>
+        <a class="boton boton--negro" data-consulta="cierre" href="#gama">Choose my size</a>
+        <a class="enlace" data-cierre-cambiar href="#gama" hidden>Change size</a>
+      </div>
+    </div>
+    <div class="cierre__pista" aria-hidden="true"><img class="cierre__rueda" src="assets/img/rueda-cierre.webp" width="714" height="714" alt="" loading="lazy"></div>
+    <svg class="cierre__marca" viewBox="0 0 630 100" role="img" aria-label="NEXTire"><use href="#wordmark"/></svg>
+    <p class="cierre__nota">It all happens on contact. © 2026 NEXTire.</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="ruta" aria-label="Page sections" data-ruta data-suelo="negro">
+  <span class="ruta__actual" data-ruta-actual>Home</span>
+  <span class="ruta__pista" aria-hidden="true"><span class="ruta__avance" data-ruta-avance></span></span>
+  <button class="ruta__abrir" type="button" aria-expanded="false" aria-controls="ruta-lista" data-ruta-abrir>Sections<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 7l5-5 5 5"/></svg></button>
+  <ol class="ruta__huellas" id="ruta-lista">
+    <li><a href="#inicio" data-tramo="inicio"><svg viewBox="0 0 108 120" aria-hidden="true"><use href="#simbolo"/></svg><span>Home</span></a></li>
+    <li><a href="#calculo" data-tramo="calculo"><svg viewBox="0 0 108 120" aria-hidden="true"><use href="#simbolo"/></svg><span>Contact area</span></a></li>
+    <li><a href="#huella" data-tramo="huella"><svg viewBox="0 0 108 120" aria-hidden="true"><use href="#simbolo"/></svg><span>Footprint</span></a></li>
+    <li><a href="#capas" data-tramo="capas"><svg viewBox="0 0 108 120" aria-hidden="true"><use href="#simbolo"/></svg><span>Layers</span></a></li>
+    <li><a href="#pruebas" data-tramo="pruebas"><svg viewBox="0 0 108 120" aria-hidden="true"><use href="#simbolo"/></svg><span>On the road</span></a></li>
+    <li><a href="#gama" data-tramo="gama"><svg viewBox="0 0 108 120" aria-hidden="true"><use href="#simbolo"/></svg><span>Range</span></a></li>
+    <li><a href="#medida" data-tramo="medida"><svg viewBox="0 0 108 120" aria-hidden="true"><use href="#simbolo"/></svg><span>Size</span></a></li>
+    <li><a href="#preguntas" data-tramo="preguntas"><svg viewBox="0 0 108 120" aria-hidden="true"><use href="#simbolo"/></svg><span>FAQ</span></a></li>
+  </ol>
+  <img class="ruta__rueda" src="assets/img/rueda.webp" width="714" height="714" alt="" aria-hidden="true">
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="wordmark" viewBox="0 0 630 100"><path fill="currentColor" fill-rule="evenodd" d="M0 0 L27 0 L74 66 L74 0 L96 0 L96 100 L69 100 L22 34 L22 100 L0 100ZM111 0 L191 0 L191 20 L133 20 L133 40 L184 40 L184 60 L133 60 L133 80 L191 80 L191 100 L111 100ZM200 0 L228 0 L249.0 33 L270 0 L298 0 L265.0 50 L298 100 L270 100 L249.0 67 L228 100 L200 100 L233.0 50ZM306 0 L348.5 0 L348.5 100 L334.5 100 L334.5 20 L306 20ZM355.5 0 L398 0 L398 20 L369.5 20 L369.5 100 L355.5 100ZM411 0 L433 0 L433 100 L411 100ZM449 0 H509 C529 0 537 12 537 32 C537 49 530 59 515 62.5 L539 100 H513 L491 64 H471 V100 H449ZM471 20 V45 H505 C512 45 515 41 515 32.5 C515 24 512 20 505 20ZM550 0 L630 0 L630 20 L572 20 L572 40 L623 40 L623 60 L572 60 L572 80 L630 80 L630 100 L550 100Z"/></symbol>
+  <symbol id="simbolo" viewBox="0 0 108 120"><path fill="currentColor" fill-rule="evenodd" d="M16 0 H28 V120 H16 C6 120 0 112 0 100 V20 C0 8 6 0 16 0ZM35 0 H47 L73 78 V120 H61 L35 42ZM80 0 H92 C102 0 108 8 108 20 V100 C108 112 102 120 92 120 H80Z"/></symbol>
+</defs></svg>
+
+<script src="js/scrollcraft.js"></script>
+<script src="js/nextire.js"></script>
+</body>
+</html>
