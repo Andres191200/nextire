@@ -146,6 +146,7 @@
   const HOJA = { x: 115, y: 40, w: 210, h: 297 }, LIENZO = 520; // el alto del viewBox
   const huellas = $('[data-huellas]'), sobra = $('[data-sobra]'), escala = $('[data-escala]');
   const notaHoja = $('[data-hoja-nota]');
+  const rotulo = $('[data-hoja-rotulo]');
   const anuncio = $('[data-anuncio]');
   const autos = $$('[data-peso]');
   const NS = 'http://www.w3.org/2000/svg';
@@ -177,10 +178,12 @@
     entradas.peso.setAttribute('aria-valuetext', `${num(peso)} kilograms`);
     entradas.presion.setAttribute('aria-valuetext', `${psi} pounds per square inch`);
     entradas.ancho.setAttribute('aria-valuetext', `${ancho} millimeters`);
+    // tramo recorrido del riel (Chrome/Safari; Firefox lo pinta solo con ::-moz-range-progress)
+    Object.values(entradas).forEach((i) => i.style.setProperty('--lleno', ((i.value - i.min) / (i.max - i.min)).toFixed(4)));
     poner('[data-area]', num(total));
-    poner('[data-frase]', `All four tires together cover ${num(hojas, 2)} sheets of A4.`);
+    poner('[data-frase]', `All four tires together cover ${num(hojas, 2)} A4 sheets.`);
     clearTimeout(pausa);
-    pausa = setTimeout(() => { anuncio.textContent = `${num(total)} square centimeters: ${num(hojas, 2)} sheets of A4.`; }, 600);
+    pausa = setTimeout(() => { anuncio.textContent = `${num(total)} square centimeters of contact: ${num(hojas, 2)} A4 sheets.`; }, 600);
 
     // milímetros. La banda apoya cerca del 82% del ancho de sección: siempre entra a lo ancho de la hoja.
     // Las cuatro van apiladas desde el borde de arriba, sin aire entre ellas, así el largo total es el área real.
@@ -192,7 +195,9 @@
     const alto = Math.max(HOJA.h, 4 * h), lugar = LIENZO - HOJA.y - 12;
     const s = Math.min(1, lugar / alto);
     escala.setAttribute('transform', s < 1 ? `translate(220 ${HOJA.y}) scale(${s.toFixed(4)}) translate(-220 ${-HOJA.y})` : '');
-    notaHoja.textContent = `The four contact patches to scale, laid on a sheet of A4. ${hojas > 1 ? 'The dotted part doesn’t fit.' : 'There’s paper to spare.'}${s < 1 ? ' Drawing scaled down to fit.' : ''}`;
+    // el rótulo no se achica: sigue la esquina de la hoja, que se encoge hacia el centro
+    rotulo.setAttribute('x', (220 - (220 - HOJA.x) * s).toFixed(1));
+    notaHoja.textContent = `Four contact patches, one per tire, drawn to scale on an A4 sheet. ${hojas > 1 ? 'The dotted part runs off the page.' : 'There’s paper to spare.'}${s < 1 ? ' Sheet and patches shrunk together to fit.' : ''}`;
     autos.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.peso === peso)));
   }
   Object.values(entradas).forEach((i) => i.addEventListener('input', calcular));
