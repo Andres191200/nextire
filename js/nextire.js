@@ -5,11 +5,11 @@
   // Medidas de ejemplo: existen en el mercado, pero falta confirmar cuáles fabrica NEXTire.
   const CONTACTO = ''; // el mail que recibe las consultas. Vacío, el correo se abre sin destinatario.
   const MODELOS = {
-    city: { nombre: 'City', temporada: 'All-season', uso: 'Narrow section, tall sidewall and fine grooves. For small cars and EVs that brake a lot and stop often.',
+    city: { nombre: 'City', temporada: 'All-season', para: 'Small cars and EVs, lots of city stops',
       medidas: ['175/65 R14 82T', '185/60 R15 84H', '195/55 R16 87H', '205/55 R16 91V', '215/55 R17 94V'] },
-    sport: { nombre: 'Sport', temporada: 'Summer', uso: 'Wide section, low sidewall and solid shoulders. For cars that take corners seriously.',
+    sport: { nombre: 'Sport', temporada: 'Summer', para: 'Cars driven hard in corners',
       medidas: ['225/45 R17 91W', '225/40 R18 92Y', '235/40 R18 95Y', '245/40 R18 97Y', '245/40 R19 98Y', '255/35 R19 96Y'] },
-    suv: { nombre: 'SUV', temporada: 'All-season', uso: 'More diameter, a firm sidewall and more sipes in the tread. For tall vehicles that carry family and luggage.',
+    suv: { nombre: 'SUV', temporada: 'All-season', para: 'Tall vehicles carrying family and luggage',
       medidas: ['215/65 R16 98H', '225/65 R17 102H', '225/60 R17 99H', '235/60 R18 103V', '235/55 R19 101V', '255/50 R20 109V'] },
   };
   const KILOS = { 82: 475, 84: 500, 87: 545, 91: 615, 92: 630, 94: 670, 95: 690, 96: 710, 97: 730, 98: 750, 99: 775, 101: 825, 102: 850, 103: 875, 109: 1030 };
@@ -69,8 +69,9 @@
     const enGama = medida && medida.modelo === modelo ? medida : null;
     $$('[data-modelo]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modelo === modelo)));
     $$('[data-foto]').forEach((i) => i.classList.toggle('es-actual', i.dataset.foto === modelo));
-    poner('[data-uso]', mod.uso);
+    poner('[data-gama-nombre]', mod.nombre);
     poner('[data-temporada]', mod.temporada);
+    $('[data-temporada]').parentElement.dataset.icono = mod.temporada === 'Summer' ? 'verano' : 'estaciones';
     poner('[data-carga]', enGama ? `Up to ${num(KILOS[enGama.indice])} kg` : 'Depends on size');
     poner('[data-velocidad]', enGama ? `${KMH[enGama.vel]} km/h` : 'Depends on size');
     $('[data-medida-grande]').replaceChildren(...corta.split(' ').flatMap((t, i) => {
@@ -131,6 +132,12 @@
     pintarSeleccion();
     entradas.ancho.value = m.ancho; calcular();
   }
+  // las cards de modelo: para quién es y el rango de llanta, de los mismos datos que las medidas
+  $$('[data-modelo]').forEach((b) => {
+    const rodados = MEDIDAS.filter((x) => x.modelo === b.dataset.modelo).map((x) => x.rodado);
+    $('[data-para]', b).textContent = MODELOS[b.dataset.modelo].para;
+    $('[data-llanta]', b).textContent = `R${Math.min(...rodados)}–R${Math.max(...rodados)}`;
+  });
   // cambiar de modelo no elige medida: la tuya queda, y si ese modelo no la tiene, se dice
   $$('[data-modelo]').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.modelo === modelo) return;
@@ -146,6 +153,7 @@
   const HOJA = { x: 115, y: 40, w: 210, h: 297 }, LIENZO = 520; // el alto del viewBox
   const huellas = $('[data-huellas]'), sobra = $('[data-sobra]'), escala = $('[data-escala]');
   const notaHoja = $('[data-hoja-nota]');
+  const rotulo = $('[data-hoja-rotulo]');
   const anuncio = $('[data-anuncio]');
   const autos = $$('[data-peso]');
   const NS = 'http://www.w3.org/2000/svg';
@@ -177,10 +185,12 @@
     entradas.peso.setAttribute('aria-valuetext', `${num(peso)} kilograms`);
     entradas.presion.setAttribute('aria-valuetext', `${psi} pounds per square inch`);
     entradas.ancho.setAttribute('aria-valuetext', `${ancho} millimeters`);
+    // tramo recorrido del riel (Chrome/Safari; Firefox lo pinta solo con ::-moz-range-progress)
+    Object.values(entradas).forEach((i) => i.style.setProperty('--lleno', ((i.value - i.min) / (i.max - i.min)).toFixed(4)));
     poner('[data-area]', num(total));
-    poner('[data-frase]', `All four tires together cover ${num(hojas, 2)} sheets of A4.`);
+    poner('[data-frase]', `All four tires together cover ${num(hojas, 2)} A4 sheets.`);
     clearTimeout(pausa);
-    pausa = setTimeout(() => { anuncio.textContent = `${num(total)} square centimeters: ${num(hojas, 2)} sheets of A4.`; }, 600);
+    pausa = setTimeout(() => { anuncio.textContent = `${num(total)} square centimeters of contact: ${num(hojas, 2)} A4 sheets.`; }, 600);
 
     // milímetros. La banda apoya cerca del 82% del ancho de sección: siempre entra a lo ancho de la hoja.
     // Las cuatro van apiladas desde el borde de arriba, sin aire entre ellas, así el largo total es el área real.
@@ -192,7 +202,9 @@
     const alto = Math.max(HOJA.h, 4 * h), lugar = LIENZO - HOJA.y - 12;
     const s = Math.min(1, lugar / alto);
     escala.setAttribute('transform', s < 1 ? `translate(220 ${HOJA.y}) scale(${s.toFixed(4)}) translate(-220 ${-HOJA.y})` : '');
-    notaHoja.textContent = `The four contact patches to scale, laid on a sheet of A4. ${hojas > 1 ? 'The dotted part doesn’t fit.' : 'There’s paper to spare.'}${s < 1 ? ' Drawing scaled down to fit.' : ''}`;
+    // el rótulo no se achica: sigue la esquina de la hoja, que se encoge hacia el centro
+    rotulo.setAttribute('x', (220 - (220 - HOJA.x) * s).toFixed(1));
+    notaHoja.textContent = `Four contact patches, one per tire, drawn to scale on an A4 sheet. ${hojas > 1 ? 'The dotted part runs off the page.' : 'There’s paper to spare.'}${s < 1 ? ' Sheet and patches shrunk together to fit.' : ''}`;
     autos.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.peso === peso)));
   }
   Object.values(entradas).forEach((i) => i.addEventListener('input', calcular));

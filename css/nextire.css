@@ -180,20 +180,57 @@ main > section[data-suelo="negro"], .barra.es-solida[data-suelo="negro"],
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .hoja__rotulo { font: 700 13px "Archivo", sans-serif; font-stretch: 125%; fill: var(--negro); }
 /* pesos de referencia: tocás uno y el control va ahí */
-.rango__autos { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: -.25rem; }
-.rango__autos button { min-height: 2.75rem; padding: 0 .8rem; color: var(--negro); box-shadow: inset 0 0 0 2px var(--negro); font-size: var(--t-nota); font-weight: 620; transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 140ms var(--ease-out); }
-.rango__autos button span { margin-left: .3em; font-weight: 450; font-variant-numeric: tabular-nums; }
+/* pesos de referencia: cada auto es una pieza negra sobre el amarillo; foto arriba, nombre y peso abajo */
+.calculo__campos { container: campos / inline-size; inline-size: 100%; }
+.rango__autos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .875rem; margin-top: .25rem; }
+@container campos (max-width: 34rem) { .rango__autos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rango__autos button {
+  display: grid; grid-template-rows: auto auto 1fr; min-height: 2.75rem; padding: 0; overflow: hidden; border: 3px solid var(--negro);
+  background: var(--negro); color: var(--claro); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 180ms var(--ease-out), transform 140ms var(--ease-out);
+}
+/* la foto trae aire de sobra arriba: la banda 2.2:1 deja el techo más alto y las huellas amarillas adentro */
+.rango__autos img { display: block; align-self: start; width: 100%; height: auto; aspect-ratio: 2.2 / 1; object-fit: cover; object-position: 50% 72%; transition: transform 320ms var(--ease-out), filter 200ms ease; }
+.rango__autos .auto__nombre, .rango__autos .auto__peso { padding-inline: .75rem; transition: background-color 160ms ease, color 160ms ease; }
+.rango__autos .auto__nombre { padding-top: .5rem; font-size: var(--t-nota); font-weight: 650; font-stretch: 112%; line-height: 1.2; }
+.rango__autos .auto__peso { padding-bottom: .6rem; font-size: var(--t-nota); font-weight: 450; line-height: 1.3; color: var(--asfalto); font-variant-numeric: tabular-nums; }
 .rango__autos button:active { transform: scale(.97); }
-.rango__autos button[aria-pressed="true"] { background: var(--negro); color: var(--amarillo); }
-@media (hover: hover) and (pointer: fine) { .rango__autos button:not([aria-pressed="true"]):hover { box-shadow: inset 0 0 0 3px var(--negro); } }
-.rango__autos + .rango__nota { margin: .6rem 0 1.25rem; }
-.rango output { font-weight: 650; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
-input[type="range"] { appearance: none; width: 100%; height: 2.75rem; margin: 0 0 .5rem; background: transparent; cursor: pointer; }
-input[type="range"]::-webkit-slider-runnable-track { height: .625rem; background: linear-gradient(var(--negro), var(--negro)) 0 50% / 100% 2px no-repeat; }
-input[type="range"]::-moz-range-track { height: .625rem; background: linear-gradient(var(--negro), var(--negro)) 0 50% / 100% 2px no-repeat; }
-input[type="range"]::-webkit-slider-thumb { appearance: none; width: 1.5rem; height: 2.25rem; margin-top: -.8125rem; background: var(--negro); border: 0; transition: transform 140ms var(--ease-out); }
-input[type="range"]::-moz-range-thumb { width: 1.5rem; height: 2.25rem; background: var(--negro); border: 0; border-radius: 0; }
-input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
+/* elegido: contorno grueso separado del bloque y la banda de texto se enciende en amarillo */
+.rango__autos button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--amarillo), 0 0 0 7px var(--negro); }
+.rango__autos button[aria-pressed="true"] :is(.auto__nombre, .auto__peso) { background: var(--amarillo); color: var(--negro); }
+.rango__autos button[aria-pressed="true"] .auto__peso { color: #4D4D08; }
+/* el foco va por fuera del contorno de elegido, así se leen los dos a la vez */
+.rango__autos button:focus-visible { outline: 3px solid var(--negro); outline-offset: 10px; }
+@media (hover: hover) and (pointer: fine) {
+  .rango__autos button:hover img { transform: scale(1.05); filter: brightness(1.3); }
+  .rango__autos button:not([aria-pressed="true"]):hover .auto__nombre { color: var(--amarillo); }
+}
+@media (prefers-reduced-motion: reduce) { .rango__autos button:hover img { transform: none; } .rango__autos button:active { transform: none; } }
+.rango__autos + .rango__nota { margin: 1rem 0 1.25rem; }
+/* deslizadores: riel con borde y tramo recorrido en negro; el agarre lleva tres canales, como la banda */
+.rango label { font-weight: 650; font-stretch: 112%; }
+.rango output { margin-right: -.3em; padding: .12em .3em; font-size: clamp(1.375rem, 1.2rem + .6vw, 1.75rem); font-weight: 770; font-stretch: 125%; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; transition: background-color 120ms ease, color 120ms ease; }
+.rango:has(+ input:active) output, .rango:has(+ input:focus-visible) output { background: var(--negro); color: var(--amarillo); }
+input[type="range"] {
+  --riel: .75rem; --pulgar-w: 1.75rem; --pulgar-h: 2.75rem;
+  --agarre: linear-gradient(var(--amarillo) 0 0) calc(50% - 6px) 50% / 2px 46% no-repeat, linear-gradient(var(--amarillo) 0 0) 50% 50% / 2px 46% no-repeat, linear-gradient(var(--amarillo) 0 0) calc(50% + 6px) 50% / 2px 46% no-repeat, var(--negro);
+  appearance: none; -webkit-appearance: none; display: block; width: 100%; height: var(--pulgar-h); margin: .25rem 0 .75rem; background: transparent; cursor: grab; -webkit-tap-highlight-color: transparent;
+}
+input[type="range"]:active { cursor: grabbing; }
+input[type="range"]:focus-visible { outline: 3px solid transparent; }
+input[type="range"]::-webkit-slider-runnable-track { height: var(--riel); background: linear-gradient(var(--negro) 0 0) 0 0 / calc(var(--pulgar-w) / 2 + (100% - var(--pulgar-w)) * var(--lleno, 0)) 100% no-repeat; box-shadow: inset 0 0 0 2px var(--negro); transition: box-shadow 140ms ease; }
+input[type="range"]::-moz-range-track { height: var(--riel); background: transparent; box-shadow: inset 0 0 0 2px var(--negro); transition: box-shadow 140ms ease; }
+input[type="range"]::-moz-range-progress { height: var(--riel); background: var(--negro); }
+input[type="range"]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: var(--pulgar-w); height: var(--pulgar-h); margin-top: calc((var(--riel) - var(--pulgar-h)) / 2); background: var(--agarre); border: 0; border-radius: 0; transition: transform 140ms var(--ease-out), box-shadow 140ms ease; }
+input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: var(--pulgar-w); height: var(--pulgar-h); background: var(--agarre); border: 0; border-radius: 0; transition: transform 140ms var(--ease-out), box-shadow 140ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  input[type="range"]:hover::-webkit-slider-runnable-track { box-shadow: inset 0 0 0 3px var(--negro); }
+  input[type="range"]:hover::-moz-range-track { box-shadow: inset 0 0 0 3px var(--negro); }
+}
+input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--amarillo), 0 0 0 6px var(--negro); }
+input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--amarillo), 0 0 0 6px var(--negro); }
+input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.1); }
+input[type="range"]:active::-moz-range-thumb { transform: scale(1.1); }
 .cifra { font-size: clamp(3.25rem, 1rem + 7vw, 8.5rem); font-weight: 780; font-stretch: 125%; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; max-width: none; white-space: nowrap; }
 .calculo__resultado { display: grid; gap: .5rem; }
 .calculo__resultado p + p { font-size: var(--t-lead); line-height: 1.3; max-width: 32ch; }
@@ -274,29 +311,64 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
 dd { text-wrap: pretty; }
 
 /* ---------- 6 · gama ---------- */
-.gama { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; column-gap: var(--canal); min-height: 100svh; padding: calc(var(--barra) + 2rem) var(--margen) calc(var(--ruta) + 1.5rem); overflow: clip; }
-.gama__elegir { display: grid; align-content: space-between; justify-items: start; gap: 2rem; padding-bottom: 3.25rem; z-index: 1; }
-.gama__elegir .head { max-width: 8ch; }
-.gama__nombres { display: grid; justify-items: start; }
-.gama__nombres button { font-size: var(--t-lead); font-weight: 650; line-height: 1; min-height: 3rem; color: #4D4D08; transition: color 160ms ease, transform 240ms var(--ease-out); }
-.gama__nombres button::before { content: ""; display: inline-block; width: .72em; height: .8em; margin-right: .5em; background: var(--negro); border-radius: .16em; transform: scale(.4); opacity: 0; transition: transform 240ms var(--ease-out), opacity 160ms ease; }
-.gama__nombres button[aria-pressed="true"] { color: var(--negro); }
-.gama__nombres button[aria-pressed="true"]::before { transform: none; opacity: 1; }
-@media (hover: hover) and (pointer: fine) { .gama__nombres button:hover { color: var(--negro); transform: translateX(.25rem); } }
-.gama__foto { position: relative; min-height: 30rem; }
-.gama__foto img { position: absolute; left: 50%; bottom: -8.5%; height: 122%; width: auto; max-width: none; transform: translateX(-50%); opacity: 0; visibility: hidden; }
+/* dos zonas: a la izquierda se decide de arriba abajo, a la derecha el neumático; abajo la medida a todo el ancho */
+.gama {
+  display: grid; grid-template-columns: minmax(0, clamp(26rem, 44vw, 40rem)) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: clamp(2rem, 4vw, 4rem); min-height: 100svh; padding: calc(var(--barra) + .75rem) var(--margen) calc(var(--ruta) + 1.5rem); overflow: clip;
+}
+.gama__elegir { grid-column: 1; grid-row: 1; display: grid; z-index: 1; }
+.gama__elegir .head { max-width: none; }
+
+/* paso 1: el modelo. Cards con borde; la elegida se invierte y su cuadro se llena */
+.gama__modelos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: 1.25rem; }
+.gama__modelo {
+  display: grid; grid-template-rows: auto 1fr auto; gap: .375rem; min-height: 2.75rem; padding: .875rem .875rem .8rem; text-align: left;
+  color: var(--negro); box-shadow: inset 0 0 0 2px var(--negro);
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 140ms var(--ease-out);
+}
+.gama__modelo-nombre { display: flex; align-items: center; gap: .45em; font-size: 1.375rem; font-stretch: 125%; font-weight: 770; letter-spacing: -.02em; line-height: 1; }
+.gama__modelo-nombre::before { content: ""; flex: none; width: .55em; height: .55em; box-shadow: inset 0 0 0 2px currentColor; transition: background-color 160ms ease; }
+.gama__modelo-para { font-size: var(--t-nota); line-height: 1.3; }
+.gama__modelo-llanta { font-size: var(--t-nota); font-weight: 700; font-variant-numeric: tabular-nums; }
+.gama__modelo[aria-pressed="true"] { background: var(--negro); color: var(--amarillo); }
+.gama__modelo[aria-pressed="true"] .gama__modelo-nombre::before { background: currentColor; }
+.gama__modelo:active { transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) { .gama__modelo:not([aria-pressed="true"]):hover { box-shadow: inset 0 0 0 3px var(--negro); } }
+.gama__nose { margin-top: .875rem; font-size: var(--t-nota); max-width: none; }
+.gama__nose .enlace { display: inline-block; padding: .25rem 0; }
+
+.gama__foto { grid-column: 2; grid-row: 1 / 3; position: relative; min-height: 24rem; container-type: size; }
+/* alto con tope por ancho (1120/895): el neumático nunca se mete en la columna de la izquierda */
+.gama__foto img { position: absolute; left: 50%; bottom: -8.5%; height: min(122cqh, 125cqw); width: auto; max-width: none; transform: translateX(-50%); opacity: 0; visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .gama__foto img.es-actual { animation: entra-foto 420ms var(--ease-out); }
 }
 @keyframes entra-foto { from { transform: translateX(-46%); } }
 .gama__foto img.es-actual { opacity: 1; visibility: visible; }
-.gama__ayuda { font-size: var(--t-nota); max-width: none; }
-.gama__falta:not(:empty) { display: block; margin-bottom: .5rem; font-size: var(--t-texto); font-weight: 650; line-height: 1.3; }
-.gama__ficha { display: grid; align-content: end; gap: 1.75rem; padding-bottom: 3.25rem; z-index: 1; justify-self: end; width: min(100%, 24rem); }
-.gama__ficha dl { display: grid; gap: .9rem; }
-.gama__ficha dt { font-size: var(--t-nota); }
-.gama__ficha dd { font-size: var(--t-lead); font-weight: 650; line-height: 1.2; }
-.gama__medidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem; }
+/* paso 2: la medida, y debajo lo que esa medida da; al final, la consulta */
+.gama__ficha { grid-column: 1; grid-row: 2; align-self: start; display: grid; margin: 1.75rem 0 1.75rem; z-index: 1; }
+.gama__paso { font-size: var(--t-texto); font-weight: 700; line-height: 1.2; }
+.gama__medidas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .375rem; margin-top: .625rem; }
+.gama__datos { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 1.75rem; margin-top: 1rem; }
+.gama__datos dt { grid-area: dt; font-size: var(--t-nota); color: var(--suave); line-height: 1.3; }
+.gama__datos dd { grid-area: dd; font-size: var(--t-texto); font-weight: 650; line-height: 1.3; font-variant-numeric: tabular-nums; }
+/* cada dato con su pictograma, en el negro de la marca. Fondo y no máscara: las máscaras con url()
+   piden CORS y no se pintan si la página se abre como archivo (file://) */
+.gama__dato { display: grid; grid-template-columns: auto auto; grid-template-areas: "icono dt" "icono dd"; column-gap: .625rem; align-items: center; justify-content: start; }
+.gama__dato::before {
+  content: ""; grid-area: icono; width: 2.5rem; height: 2.5rem; background: var(--icono) center / contain no-repeat;
+}
+.gama__dato[data-icono="verano"] { --icono: url("../assets/img/ficha-verano.webp"); }
+.gama__dato[data-icono="estaciones"] { --icono: url("../assets/img/ficha-estaciones.webp"); }
+.gama__dato[data-icono="carga"] { --icono: url("../assets/img/ficha-carga.webp"); }
+.gama__dato[data-icono="velocidad"] { --icono: url("../assets/img/ficha-velocidad.webp"); }
+/* el yunque es ancho y bajo: en la misma caja cuadrada se ve chico, se le da más ancho */
+.gama__dato[data-icono="carga"]::before { width: 3.125rem; }
+.gama__accion { margin-top: 1.25rem; }
+.gama__accion-fila { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.gama__accion-fila .enlace { font-size: var(--t-nota); padding: .25rem 0; }
+.gama__falta { max-width: none; }
+.gama__falta:not(:empty) { margin-bottom: .75rem; font-size: var(--t-texto); font-weight: 650; line-height: 1.3; }
 .gama__medidas button { min-height: 2.75rem; padding: 0 .75rem; text-align: left; color: var(--negro); box-shadow: inset 0 0 0 2px var(--negro); font-weight: 600; font-variant-numeric: tabular-nums; transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 140ms var(--ease-out); }
 .gama__medidas button:active { transform: scale(.97); }
 .gama__medidas button[aria-pressed="true"] { background: var(--negro); color: var(--amarillo); }
@@ -408,28 +480,23 @@ html:not(.js) .pruebas__escena { overflow-x: auto; }
   .prueba, .pruebas__metodo { width: auto; max-width: 64rem; }
   .medida__partes, .calculo.sobre-hero > * { transition: none; }
   .ruta__huellas, .ruta__abrir svg { transition: none; transform: none; }
+  .rango output { transition: none; }
+  input[type="range"]::-webkit-slider-thumb, input[type="range"]::-webkit-slider-runnable-track { transition: none; }
+  input[type="range"]::-moz-range-thumb, input[type="range"]::-moz-range-track { transition: none; }
+  input[type="range"]:active::-webkit-slider-thumb { transform: none; }
+  input[type="range"]:active::-moz-range-thumb { transform: none; }
 }
 
 /* ---------- tablet y celular ---------- */
 @media (max-width: 1023px) {
-  .gama { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; }
-  .gama__foto { grid-column: 1 / -1; grid-row: 2; height: 62vw; min-height: 0; }
-  .gama__elegir { grid-column: 1 / -1; grid-row: 1; padding-bottom: 0; gap: 1.5rem; }
-  .gama__elegir .head { max-width: none; }
-  .gama__nombres { grid-auto-flow: column; gap: 1.75rem; }
-  .gama__medida { grid-row: 3; }
-  /* la medida grande, y enseguida las medidas para elegir; después la ficha */
-  .gama__ficha { display: contents; }
-  .gama__ficha[data-sc-stagger] > * { opacity: 1; transform: none; }
-  .gama__ficha > * { grid-column: 1 / -1; }
-  .gama__medidas { grid-row: 4; margin-top: 1.5rem; }
-  .gama__ficha dl { grid-row: 5; margin-top: 2.25rem; grid-template-columns: repeat(3, auto); justify-content: space-between; }
-  .gama__ayuda { grid-row: 6; margin-top: 1.75rem; }
-  .gama__ficha .boton { grid-row: 7; margin: 1.25rem 0 1rem; }
-  .gama__medidas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .gama__foto img { height: 124%; }
+  /* una sola columna en el orden del DOM: título, modelos, foto, medidas, ficha, consulta y la medida grande */
+  .gama { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .gama__elegir, .gama__foto, .gama__ficha, .gama__medida { grid-column: 1; grid-row: auto; }
+  .gama__foto { height: 62vw; min-height: 0; margin-top: 1rem; }
+  .gama__foto img { height: min(124cqh, 125cqw); }
+  .gama__ficha { margin: 2rem 0 0; }
+  .gama__medida { margin-top: 2.5rem; }
   .calculo__hoja svg { height: auto; width: 100%; }
-  .gama__nombres button::before { margin-right: .35em; }
 }
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
@@ -529,6 +596,8 @@ html:not(.js) .pruebas__escena { overflow-x: auto; }
   /* solo la hoja y el rótulo: el viewBox tiene aire a los costados */
   .calculo__hoja svg { height: var(--dibujo); width: calc(var(--dibujo) * 440 / 520); max-width: none; margin: 0 calc(var(--dibujo) * -82 / 520) 0 calc(var(--dibujo) * -108 / 520); }
   .calculo__hoja figcaption { font-size: .8125rem; line-height: 1.35; max-width: none; }
+  /* el dibujo queda a un tercio: el rótulo crece para leerse y las medidas quedan en la bajada */
+  .hoja__rotulo { font-size: 27px; } .hoja__medida { display: none; }
   .calculo__resultado {
     position: sticky; top: calc(var(--barra) + .75rem); z-index: 3; height: var(--dibujo); align-content: start; gap: .375rem;
     margin: calc(.75rem - 1.25rem - var(--panel)) 0 0 calc(var(--dibujo) * 250 / 520 + 1rem); pointer-events: none;
@@ -536,13 +605,21 @@ html:not(.js) .pruebas__escena { overflow-x: auto; }
   .calculo .cifra { font-size: 2.375rem; }
   .calculo__resultado p + p { font-size: 1rem; line-height: 1.3; }
 
+  /* modelos apilados: nombre y llanta a la izquierda, para quién a la derecha, alineados entre cards */
+  .gama__modelos { grid-template-columns: max-content minmax(0, 1fr); gap: .5rem; margin-top: 1.25rem; }
+  .gama__modelo { grid-column: 1 / -1; grid-template-columns: subgrid; grid-template-rows: auto auto; grid-template-areas: "nombre para" "llanta para"; column-gap: 1rem; row-gap: .375rem; align-items: center; min-height: 3.75rem; padding: .75rem .875rem; }
+  .gama__modelo-nombre { grid-area: nombre; font-size: 1.25rem; }
+  .gama__modelo-llanta { grid-area: llanta; padding-left: 1.25rem; }
+  .gama__modelo-para { grid-area: para; }
   .gama__foto { height: 72vw; }
-  .gama__foto img { height: 116%; bottom: -7%; }
-  .gama__nombres { gap: 1.1rem; }
-  .gama__ficha dl { grid-template-columns: minmax(0, 1fr); }
-  .gama__ficha dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-  .gama__ficha dd { font-size: 1.1875rem; }
+  .gama__foto img { height: min(116cqh, 125cqw); bottom: -7%; }
   .gama__medidas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gama__datos { grid-template-columns: minmax(0, 1fr); row-gap: .5rem; }
+  .gama__dato { grid-template-columns: 2.25rem minmax(0, 1fr) auto; grid-template-areas: "icono dt dd"; column-gap: .75rem; justify-content: stretch; }
+  .gama__dato::before { width: 1.75rem; height: 1.75rem; justify-self: center; }
+  .gama__dato[data-icono="carga"]::before { width: 2.25rem; }
+  .gama__accion-fila { display: grid; justify-items: start; }
+  .gama__accion-fila .boton { justify-self: stretch; }
 
   /* una columna: la foto queda entre su respuesta y la pregunta siguiente */
   .preguntas__texto { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }

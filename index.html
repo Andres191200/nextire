@@ -56,16 +56,28 @@
 <!-- 2 · sorpresa: la huella llena la pantalla y tu auto entra en una hoja A4 -->
 <section class="calculo" id="calculo" data-sc-act="flow" data-suelo="amarillo">
   <div class="calculo__texto">
-    <h2 class="head">Your car, on<br> a sheet of A4</h2>
-    <p>Air carries the weight. If you know what your car weighs and the pressure you run, you know how much of it touches the road.</p>
+    <h2 class="head">Your car, on<br> a sheet of paper</h2>
+    <p>Air carries the weight. If you know what your car weighs and the pressure you run, you know how much of it touches the road. Here are all four contact patches, drawn to scale on a standard A4 printer sheet: 21&nbsp;×&nbsp;29.7&nbsp;cm (8.3&nbsp;×&nbsp;11.7&nbsp;in).</p>
     <form class="calculo__campos" data-calculo>
       <div class="rango"><label for="peso">Car weight</label><output data-peso-valor for="peso" aria-hidden="true">1,500 kg</output></div>
       <input id="peso" type="range" min="900" max="2400" step="50" value="1500" aria-describedby="peso-nota">
       <div class="rango__autos" role="group" aria-label="Reference weights">
-        <button type="button" data-peso="1100" aria-pressed="false">Small car <span>1,100 kg</span></button>
-        <button type="button" data-peso="1400" aria-pressed="false">Midsize sedan <span>1,400 kg</span></button>
-        <button type="button" data-peso="1700" aria-pressed="false">SUV <span>1,700 kg</span></button>
-        <button type="button" data-peso="2100" aria-pressed="false">Pickup <span>2,100 kg</span></button>
+        <button type="button" data-peso="1100" aria-pressed="false">
+          <img src="assets/img/small-car.webp" alt="" width="1248" height="832" loading="lazy" decoding="async">
+          <span class="auto__nombre">Small car</span> <span class="auto__peso">1,100 kg</span>
+        </button>
+        <button type="button" data-peso="1400" aria-pressed="false">
+          <img src="assets/img/sedan-car.webp" alt="" width="1248" height="832" loading="lazy" decoding="async">
+          <span class="auto__nombre">Midsize sedan</span> <span class="auto__peso">1,400 kg</span>
+        </button>
+        <button type="button" data-peso="1700" aria-pressed="false">
+          <img src="assets/img/suv-car.webp" alt="" width="1248" height="832" loading="lazy" decoding="async">
+          <span class="auto__nombre">SUV</span> <span class="auto__peso">1,700 kg</span>
+        </button>
+        <button type="button" data-peso="2100" aria-pressed="false">
+          <img src="assets/img/pickup-car.webp" alt="" width="1248" height="832" loading="lazy" decoding="async">
+          <span class="auto__nombre">Pickup</span> <span class="auto__peso">2,100 kg</span>
+        </button>
       </div>
       <p class="rango__nota" id="peso-nota">Approximate weights, driver on board. Your car’s is in the owner’s manual.</p>
       <div class="rango"><label for="presion">Tire pressure</label><output data-presion-valor for="presion" aria-hidden="true">33 psi</output></div>
@@ -76,13 +88,13 @@
     </form>
     <div class="calculo__resultado">
       <p class="cifra"><span data-area>647</span> cm²</p>
-      <p data-frase>All four tires together cover 1.04 sheets of A4.</p>
+      <p data-frase>All four tires together cover 1.04 A4 sheets.</p>
     </div>
     <p class="solo-lector" aria-live="polite" data-anuncio></p>
     <p class="nota">Calculation: weight divided by inflation pressure. It’s an approximation: it ignores tire stiffness and how the weight splits between axles.</p>
   </div>
   <figure class="calculo__hoja">
-    <svg data-hoja viewBox="0 0 440 520" role="img" aria-label="The car’s four contact patches, to scale, laid on a sheet of A4">
+    <svg data-hoja viewBox="0 0 440 520" role="img" aria-label="Your car’s four contact patches, one per tire, drawn to scale on an A4 sheet, 21 by 29.7 centimeters">
       <defs>
         <clipPath id="dentro-hoja"><rect x="115" y="40" width="210" height="297"/></clipPath>
         <mask id="fuera-hoja" maskUnits="userSpaceOnUse" x="-1000" y="-1000" width="3000" height="3000">
@@ -90,14 +102,14 @@
           <rect x="114" y="-1000" width="212" height="1337" fill="#000"/>
         </mask>
       </defs>
+      <text class="hoja__rotulo" data-hoja-rotulo x="115" y="30">A4 sheet<tspan class="hoja__medida"> · 21 × 29.7 cm</tspan></text>
       <g data-escala>
         <rect class="hoja" x="115" y="40" width="210" height="297"/>
-        <text class="hoja__rotulo" x="333" y="52">A4</text>
         <g data-huellas clip-path="url(#dentro-hoja)"></g>
         <g data-sobra mask="url(#fuera-hoja)"></g>
       </g>
     </svg>
-    <figcaption data-hoja-nota>The four contact patches to scale, laid on a sheet of A4. The dotted part doesn’t fit.</figcaption>
+    <figcaption data-hoja-nota>Four contact patches, one per tire, drawn to scale on an A4 sheet. The dotted part runs off the page.</figcaption>
   </figure>
 </section>
 
@@ -198,16 +210,16 @@
   </div>
 </section>
 
-<!-- 6 · control: elegís modelo y medida, y la medida llena la pantalla -->
+<!-- 6 · control: a la izquierda se decide (modelo, medida, consulta); a la derecha el neumático; abajo la medida llena el ancho -->
 <section class="gama" id="gama" data-sc-act="flow" data-suelo="amarillo" data-gama>
   <div class="gama__elegir" data-sc-in data-sc-stagger="70">
     <h2 class="head">Choose your tire</h2>
-    <div class="gama__nombres" role="group" aria-label="Model">
-      <button type="button" data-modelo="city" aria-pressed="false">City</button>
-      <button type="button" data-modelo="sport" aria-pressed="true">Sport</button>
-      <button type="button" data-modelo="suv" aria-pressed="false">SUV</button>
+    <div class="gama__modelos" role="group" aria-label="Model">
+      <button type="button" class="gama__modelo" data-modelo="city" aria-pressed="false"><span class="gama__modelo-nombre">City</span><span class="gama__modelo-para" data-para>Small cars and EVs, lots of city stops</span><span class="gama__modelo-llanta" data-llanta>R14–R17</span></button>
+      <button type="button" class="gama__modelo" data-modelo="sport" aria-pressed="true"><span class="gama__modelo-nombre">Sport</span><span class="gama__modelo-para" data-para>Cars driven hard in corners</span><span class="gama__modelo-llanta" data-llanta>R17–R19</span></button>
+      <button type="button" class="gama__modelo" data-modelo="suv" aria-pressed="false"><span class="gama__modelo-nombre">SUV</span><span class="gama__modelo-para" data-para>Tall vehicles carrying family and luggage</span><span class="gama__modelo-llanta" data-llanta>R16–R20</span></button>
     </div>
-    <p data-uso>Wide section, low sidewall and solid shoulders. For cars that take corners seriously.</p>
+    <p class="gama__nose">Not sure? <a class="enlace" href="#medida-leer">Your size is printed on the sidewall</a></p>
   </div>
   <div class="gama__foto" data-sc-in>
     <img data-foto="city" src="assets/img/gama-city.webp" width="895" height="1120" alt="City tire, narrow with a tall sidewall" loading="lazy">
@@ -215,14 +227,20 @@
     <img data-foto="suv" src="assets/img/gama-suv.webp" width="895" height="1120" alt="SUV tire, tall sidewall and a closed tread pattern" loading="lazy">
   </div>
   <div class="gama__ficha" data-sc-in data-sc-stagger="70">
-    <dl>
-      <div><dt>Season</dt><dd data-temporada>Summer</dd></div>
-      <div><dt>Load per tire</dt><dd data-carga>Depends on size</dd></div>
-      <div><dt>Top speed</dt><dd data-velocidad>Depends on size</dd></div>
+    <p class="gama__paso" id="gama-medidas-titulo">Sizes for <span data-gama-nombre>Sport</span></p>
+    <div class="gama__medidas" role="group" aria-labelledby="gama-medidas-titulo" data-medidas></div>
+    <dl class="gama__datos">
+      <div class="gama__dato" data-icono="verano"><dt>Season</dt><dd data-temporada>Summer</dd></div>
+      <div class="gama__dato" data-icono="carga"><dt>Load per tire</dt><dd data-carga>Depends on size</dd></div>
+      <div class="gama__dato" data-icono="velocidad"><dt>Top speed</dt><dd data-velocidad>Depends on size</dd></div>
     </dl>
-    <div class="gama__medidas" role="group" aria-label="Available sizes" data-medidas></div>
-    <p class="gama__ayuda"><span class="gama__falta" data-falta aria-live="polite"></span><a class="enlace" data-otra href="mailto:?subject=Looking%20for%20another%20size">Don’t see your size? Ask us</a> · <a class="enlace" href="#medida-leer">How to read it</a></p>
-    <a class="boton boton--negro" data-consulta="gama" role="link" aria-disabled="true">Ask about this size</a>
+    <div class="gama__accion">
+      <p class="gama__falta" data-falta aria-live="polite"></p>
+      <div class="gama__accion-fila">
+        <a class="boton boton--negro" data-consulta="gama" role="link" aria-disabled="true">Ask about this size</a>
+        <a class="enlace" data-otra href="mailto:?subject=Looking%20for%20another%20size">Don’t see your size? Ask us</a>
+      </div>
+    </div>
   </div>
   <p class="gama__medida" data-medida-grande aria-live="polite"><span>—/—</span> <span>R—</span></p>
 </section>
